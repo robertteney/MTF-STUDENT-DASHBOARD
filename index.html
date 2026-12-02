@@ -729,12 +729,12 @@ body.mtf-resource-view .row-section .tile svg{stroke:#16704f!important}body.mtf-
 </style>
 
 <style id="christmas-music-controls-style">
-.christmas-music-control{position:static;flex-shrink:0;align-self:stretch;justify-content:center;margin:12px 0 16px;display:flex;align-items:center;gap:8px;border:1px solid #d6b879;background:rgba(13,55,47,.96);color:#fff6dd;padding:11px 15px;border-radius:30px;box-shadow:0 8px 25px #09251b45;font:700 12px Segoe UI,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.christmas-music-control{position:fixed;left:280px;bottom:22px;z-index:1900;display:flex;align-items:center;gap:8px;border:1px solid #d6b879;background:rgba(13,55,47,.96);color:#fff6dd;padding:11px 15px;border-radius:30px;box-shadow:0 8px 25px #09251b45;font:700 12px Segoe UI,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
 .christmas-music-control:hover{background:#216c52;transform:translateY(-2px)}
 .christmas-music-control:focus-visible{outline:3px solid #f4d18a;outline-offset:3px}
 .christmas-music-control .music-indicator{width:7px;height:7px;border-radius:50%;background:#9aafa5}
 .christmas-music-control[aria-pressed="true"] .music-indicator{background:#70f2ad;box-shadow:0 0 9px #70f2ad}
-@media(max-width:760px){.christmas-music-control{width:max-content;max-width:100%;margin:10px 0;padding:11px 12px;font-size:11px}}
+@media(max-width:760px){.christmas-music-control{left:12px;bottom:12px;padding:11px 12px;font-size:11px}}
 @media print{.christmas-music-control{display:none!important}}
 </style>
 <style id="mtf-christmas-countdown-style">
@@ -754,7 +754,7 @@ body.mtf-resource-view #mtfFeedbackAnnouncement{display:none!important}
 </style>
 </head>
 <body>
-
+<button id="christmasMusicToggle" hidden style="display:none!important" class="christmas-music-control" type="button" aria-pressed="false" aria-label="Play MyCC Song" title="MyCC - Our Future Starts Here (Students)"><span class="music-indicator" aria-hidden="true"></span><span id="christmasMusicLabel">♫ Play MyCC Song</span></button>
 
 
 <div class="app-shell">
@@ -776,7 +776,6 @@ body.mtf-resource-view #mtfFeedbackAnnouncement{display:none!important}
     <button type="button" class="section-tab" data-section="section-career" aria-controls="section-career" aria-selected="false" role="tab">04 <span>Career & records</span></button>
     <button type="button" class="section-tab" data-section="section-community" aria-controls="section-community" aria-selected="false" role="tab">05 <span>Community</span></button>
   </nav>
-  <button id="christmasMusicToggle" class="christmas-music-control" type="button" aria-pressed="false" aria-label="Play MyCC Song" title="MyCC - Our Future Starts Here (Students)"><span class="music-indicator" aria-hidden="true"></span><span id="christmasMusicLabel">♫ Play MyCC Song</span></button>
   <div class="sidebar-bottom"><span class="online-dot"></span> STUDENT RESOURCE CENTER <small>Certification success starts here</small></div>
 </aside>
 <div class="workspace">
