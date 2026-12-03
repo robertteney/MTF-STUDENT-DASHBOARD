@@ -752,9 +752,10 @@ body.mtf-resource-view #mtfFeedbackAnnouncement{display:none!important}
 #mtfFeedbackAnnouncement{margin:12px clamp(22px,4vw,55px) 0;padding:23px 26px;background:linear-gradient(115deg,#fffdf4,#eef8ef);border:1px solid #d3b66e;border-left:6px solid #146b50;border-radius:13px;box-shadow:0 6px 20px #174a3518;color:#174d3b}
 #mtfFeedbackAnnouncement h2{font-size:21px;margin:8px 0 10px;color:#174d3b}#mtfFeedbackAnnouncement p{font-size:14px;line-height:1.7;margin:8px 0;color:#355747}#mtfFeedbackAnnouncement .feedback-new{font-size:11px;font-weight:800;letter-spacing:.12em;color:#a52335}#mtfFeedbackAnnouncement a{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:8px;background:#146b50;color:white;text-decoration:none;font-size:13px;font-weight:750}#mtfFeedbackAnnouncement a:hover{background:#0d503b}#mtfFeedbackAnnouncement a:focus-visible{outline:3px solid #d3ac5b;outline-offset:3px}body.mtf-resource-view #mtfFeedbackAnnouncement{display:none!important}@media(max-width:650px){#mtfFeedbackAnnouncement{padding:18px}}@media print{#mtfFeedbackAnnouncement{display:none!important}}
 </style>
+<style> .tile[aria-disabled="true"]::after { content: none; } </style>
 </head>
 <body>
-<button id="christmasMusicToggle" hidden style="display:none!important" class="christmas-music-control" type="button" aria-pressed="false" aria-label="Play MyCC Song" title="MyCC - Our Future Starts Here (Students)"><span class="music-indicator" aria-hidden="true"></span><span id="christmasMusicLabel">♫ Play MyCC Song</span></button>
+<button id="christmasMusicToggle" class="christmas-music-control" type="button" aria-pressed="false" aria-label="Play MyCC Song" title="MyCC - Our Future Starts Here (Students)"><span class="music-indicator" aria-hidden="true"></span><span id="christmasMusicLabel">♫ Play MyCC Song</span></button>
 
 
 <div class="app-shell">
@@ -1006,6 +1007,12 @@ body.mtf-resource-view #mtfFeedbackAnnouncement{display:none!important}
                     <span>CompTIA CySA+ CS0-003 Study Plan</span>
                     <div class="sub-label">(8-Day Checklist)</div>
                 </a>
+
+                <div class="tile" aria-disabled="true" style="cursor:default;pointer-events:none;">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>CompTIA CySA+ CS0-004 Study Plan</span>
+                    <div class="sub-label" style="color:#b72d3b;font-weight:800;letter-spacing:.06em;">COMING SOON!</div>
+                </div>
             </div>
         </section>
 
