@@ -767,6 +767,9 @@ body.mtf-resource-view .row-section .tile:hover,.tile:hover{border-color:#4c9dcc
 #mtf-christmas-countdown{background:var(--ice-crystal) left -30px bottom -45px/160px no-repeat,var(--ice-crystal) right -30px top -45px/160px no-repeat,linear-gradient(125deg,#0a2544,#225c85)}
 @media print{body,.workspace,.tile,.home-primary,.home-info{background:#fff!important;box-shadow:none!important}}
 </style>
+<style id="mycc-song-style">
+.mycc-song-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0;padding:12px 8px;border:1px solid #9bd9ff;border-radius:9px;background:linear-gradient(135deg,#183c67,#286b9e);color:#f0faff;font:700 12px Segoe UI,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 2px #d9f5ff66}.mycc-song-button:hover{background:#357eb0}.mycc-song-button:focus-visible{outline:3px solid #b8edff;outline-offset:3px}.mycc-song-button[aria-pressed="true"]{box-shadow:0 0 12px #8bdcff88}.mycc-song-status{font-size:11px;color:#e0f4ff;margin-top:6px}@media print{.mycc-song-button,.mycc-song-status{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -790,6 +793,8 @@ body.mtf-resource-view .row-section .tile:hover,.tile:hover{border-color:#4c9dcc
     <button type="button" class="section-tab" data-section="section-career" aria-controls="section-career" aria-selected="false" role="tab">04 <span>Career & records</span></button>
     <button type="button" class="section-tab" data-section="section-community" aria-controls="section-community" aria-selected="false" role="tab">05 <span>Community</span></button>
   </nav>
+  <button type="button" id="myccSongToggle" class="mycc-song-button" aria-pressed="false" title="MyCC - Our Future Starts Here (Students)">♫ Play MyCC Song</button>
+  <div id="myccSongStatus" class="mycc-song-status" role="status" hidden></div>
   <div class="sidebar-bottom"><span class="online-dot"></span> STUDENT RESOURCE CENTER <small>Certification success starts here</small></div>
 </aside>
 <div class="workspace">
@@ -2211,7 +2216,16 @@ body.mtf-resource-view .row-section .tile:hover,.tile:hover{border-color:#4c9dcc
             if (!popup) { alert('Please allow popups to view the study plan in a new tab.'); return; }
             const doc = popup.document;
             doc.open();
-            doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Certification Study Plan</title><style>body{font:16px Segoe UI,Arial,sans-serif;color:#183047;background:#f1f5f9;padding:25px;line-height:1.6}.container{max-width:950px;margin:auto;background:white;padding:35px;border-radius:12px}details{border:1px solid #d9e3eb;border-radius:8px;margin:14px 0;padding:12px}summary{cursor:pointer;font-weight:700}a{color:#007ea9}@media print{body{background:white;padding:0}.container{padding:0}}</style></head><body><div class="container"><h2 id="plan-title"></h2><div id="plan-content"></div></div></body></html>');
+            doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Certification Study Plan</title><style>body{font:16px Segoe UI,Arial,sans-serif;color:#183047;background:#f1f5f9;padding:25px;line-height:1.6}.container{max-width:950px;margin:auto;background:white;padding:35px;border-radius:12px}details{border:1px solid #d9e3eb;border-radius:8px;margin:14px 0;padding:12px}summary{cursor:pointer;font-weight:700}a{color:#007ea9}@media print{body{background:white;padding:0}.container{padding:0}}</style></head><body><div class="container"><h2 id="plan-title"></h2><div id="plan-content"></div></div><audio id="myccSongAudio" preload="none" loop src="MyCC%20-%20Our%20Future%20Starts%20Here%20%28Students%29.mp3"></audio>
+<script id="mycc-song-script">
+(function(){
+ const audio=document.getElementById('myccSongAudio'),button=document.getElementById('myccSongToggle'),status=document.getElementById('myccSongStatus');
+ function update(){const playing=!audio.paused;button.textContent=playing?'♫ Pause MyCC Song':'♫ Play MyCC Song';button.setAttribute('aria-pressed',String(playing));}
+ button.addEventListener('click',async function(){status.hidden=true;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){status.textContent='Unable to play the song. Please try again later.';status.hidden=false;update();}});
+ ['play','pause','ended'].forEach(event=>audio.addEventListener(event,update));
+})();
+</script>
+</body></html>');
             doc.close();
             doc.getElementById('plan-title').textContent = title ? title.textContent : 'Study Plan';
             if (content) doc.getElementById('plan-content').appendChild(content.cloneNode(true));
